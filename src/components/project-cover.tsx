@@ -89,7 +89,19 @@ function Chart() {
   );
 }
 
-function Terminal() {
+const agentRun = {
+  command: "$ qa-agent analyze run-142.jtl",
+  lines: ["> 48 210 samples | 0.42% errors", "> p95 812 ms -> 1 034 ms (+27%)", "> cluster: 91% HTTP 502 at gateway"],
+  done: "OK report -> run-142-summary.docx",
+};
+
+const qaffRun = {
+  command: "$ qaff create --config team.yaml",
+  lines: ["> blueprint java-maven-selenium-junit5-allure", "> 3 apps | web, api, performance", "> ci: github-actions, jenkins"],
+  done: "OK verify -> project healthy",
+};
+
+function Terminal({ run }: { run: typeof agentRun }) {
   return (
     <>
       <rect x="24" y="24" width="352" height="192" rx="10" fill="var(--term-bg)" stroke={base.line} />
@@ -98,14 +110,9 @@ function Terminal() {
       <circle cx="56" cy="37" r="4" fill="var(--term-amber)" opacity="0.8" />
       <circle cx="70" cy="37" r="4" fill="var(--term-green)" opacity="0.8" />
       <text x="44" y="76" fontSize="11" fontFamily="var(--font-geist-mono), monospace" fill="var(--term-accent)">
-        $ qa-agent analyze run-142.jtl
+        {run.command}
       </text>
-      {[
-        ["> 48 210 samples | 0.42% errors", "var(--term-fg)"],
-        ["> p95 812 ms -> 1 034 ms (+27%)", "var(--term-fg)"],
-        ["> cluster: 91% HTTP 502 at gateway", "var(--term-fg)"],
-        ["OK report -> run-142-summary.docx", "var(--term-ok)"],
-      ].map(([t, c], i) => (
+      {[...run.lines.map((t) => [t, "var(--term-fg)"]), [run.done, "var(--term-ok)"]].map(([t, c], i) => (
         <text key={t} x="44" y={98 + i * 22} fontSize="11" fontFamily="var(--font-geist-mono), monospace" fill={c}>
           {t}
         </text>
@@ -113,6 +120,14 @@ function Terminal() {
       <rect x="44" y="190" width="8" height="12" fill="var(--term-ok)" />
     </>
   );
+}
+
+function AgentTerminal() {
+  return <Terminal run={agentRun} />;
+}
+
+function QaffTerminal() {
+  return <Terminal run={qaffRun} />;
 }
 
 function Pipeline() {
@@ -181,7 +196,8 @@ const covers: Record<CoverKind, () => React.JSX.Element> = {
   browser: Browser,
   mobile: Mobile,
   chart: Chart,
-  terminal: Terminal,
+  terminal: AgentTerminal,
+  generator: QaffTerminal,
   pipeline: Pipeline,
   api: Api,
 };

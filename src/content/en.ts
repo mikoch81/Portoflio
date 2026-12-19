@@ -79,7 +79,7 @@ export const en: Content = {
   work: {
     eyebrow: "Selected work",
     title: "Automation, performance and AI, built as systems rather than scripts",
-    lead: "Four engagements that shaped how I work, plus a set of public, runnable demos you can clone and execute in minutes.",
+    lead: "Four engagements that shaped how I work and the generator I built from them, plus a set of public, runnable demos you can clone and execute in minutes.",
     featuredLabel: "Case studies",
     openSourceLabel: "Open-source demos",
     openSourceLead: "Small, self-contained repositories: local demo apps, synthetic data, ready for CI. Each one shows a pattern I use in real projects.",
@@ -92,6 +92,18 @@ export const en: Content = {
   },
 
   projects: [
+    {
+      slug: "qa-framework-factory",
+      title: "QA Framework Factory",
+      category: "automation",
+      featured: true,
+      badge: "Own product",
+      summary:
+        "A CLI generator (qaff) that turns one YAML file into a complete, team-owned test automation repository: Java/Selenium/JUnit 5 or TypeScript/Playwright, with CI, reporting, test-management sync and an AI agent pack.",
+      outcome: "A CI-ready framework in minutes instead of weeks, and it stays upgradeable after the team customises it.",
+      tech: ["TypeScript", "Java 21", "Playwright", "Selenium", "Allure", "MCP"],
+      cover: "generator",
+    },
     {
       slug: "mobile-test-automation",
       title: "Mobile test automation for a banking app",
@@ -202,6 +214,43 @@ export const en: Content = {
   },
 
   caseStudies: {
+    "qa-framework-factory": {
+      slug: "qa-framework-factory",
+      title: "QA Framework Factory",
+      subtitle: "A generator of owned, upgradeable test automation frameworks, from one config file to a CI-ready repository",
+      role: "Author: architecture, implementation and documentation",
+      context: "Internal accelerator for QA engagements and team onboarding (private repository)",
+      overview:
+        "Every new automation project used to start with the same weeks of groundwork: module layout, driver factory, reporting, CI, secrets, test-management hooks. QA Framework Factory automates that groundwork. It is a command-line generator that produces a regular multi-module test automation repository the team owns outright. They open it in the IDE, commit it and keep developing it, with no runtime dependency on the generator.",
+      challenge: [
+        "Each framework was built from scratch, so structure and quality varied from team to team.",
+        "Generated starter kits rot quickly: once a team edits the files, taking upstream improvements stops being possible.",
+        "CI, reporting and test-management integration had to be wired by hand for every pipeline flavour.",
+        "Teams wanted AI assistance in test work, but without sending test data outside their network.",
+      ],
+      approach: [
+        "Built a deterministic, blueprint-based generator in TypeScript (no template engine, no timestamps or random IDs) that renders a Maven multi-module Java 21 project or an npm-workspaces Playwright project from a validated YAML config, with architecture rules enforced by a verify command.",
+        "Modelled layers per application (web desktop and mobile, API, integration, performance with Gatling or k6, Android and iOS through Appium) on top of shared framework modules.",
+        "Made upgrades respect local edits: a lock file and a stored merge base let the update command run a three-way merge, so generator improvements land and hand edits stay. Fleet commands do the same across many client repositories.",
+        "Generated CI for GitHub Actions, Jenkins, Azure Pipelines, GitLab CI and Bitbucket Pipelines from the same config, with Allure reports published to Pages and opt-in Zephyr Scale, Xray, TestRail, Jira and Slack/Teams steps that are dry-run by default and read credentials only from CI secrets.",
+        "Added local-first AI: a generated agent pack and a local MCP server let an assistant read test results and triage failures, with deterministic analysis first so nothing depends on an external LLM. An optional self-hosted hub (Node.js, SQLite, roles, OIDC) gives a dashboard of every generated repository.",
+      ],
+      stack: [
+        { category: "Generator", items: ["TypeScript", "Node.js", "CLI design", "Deterministic rendering"] },
+        { category: "Generated frameworks", items: ["Java 21", "Maven", "Selenium 4", "JUnit 5", "Playwright", "Appium", "Allure"] },
+        { category: "CI/CD and quality", items: ["GitHub Actions", "Jenkins", "Azure Pipelines", "GitLab CI", "Bitbucket Pipelines", "Gatling", "k6"] },
+        { category: "Integrations and AI", items: ["Zephyr Scale", "Xray", "TestRail", "Jira", "MCP", "Claude Code"] },
+      ],
+      outcomes: [
+        "A new CI-ready framework in minutes instead of weeks, with green smoke tests on the first run.",
+        "One consistent architecture across teams and two technology stacks: 35 CLI commands, 2 blueprints, 5 CI providers.",
+        "Repositories stay upgradeable after customisation instead of freezing on day one.",
+        "Around 2,100 automated tests, including a determinism guard, keep the generator trustworthy. Built in 160+ short phases with Claude Code as an engineering partner under explicit guardrails and review gates.",
+      ],
+      conclusion:
+        "A framework only accelerates a team if the team can own it and keep upgrading it. QA Framework Factory generates code that stays with the team, and keeps improving it without taking that ownership away.",
+    },
+
     "ai-performance-reporting": {
       slug: "ai-performance-reporting",
       title: "AI Performance Reporting System",

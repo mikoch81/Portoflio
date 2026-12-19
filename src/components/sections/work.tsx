@@ -3,6 +3,7 @@ import { ProjectCover } from "@/components/project-cover";
 import { SectionHeader } from "@/components/section-header";
 import type { Content } from "@/content/types";
 import { localePath, type Locale } from "@/i18n/config";
+import { cn } from "@/lib/utils";
 import { techIcons } from "@/lib/tech-icons";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
@@ -28,13 +29,14 @@ export function WorkSection({ content, locale }: { content: Pick<Content, "work"
         </FadeIn>
 
         <FadeInStagger className="mt-14 grid gap-5 md:grid-cols-2" staggerDelay={0.1}>
-          {featured.map((p) => (
-            <FadeInStaggerChild key={p.slug} className="h-full">
+          {featured.map((p, i) => (
+            // An odd count lets the first (flagship) card span both columns so the grid has no orphan.
+            <FadeInStaggerChild key={p.slug} className={cn("h-full", featured.length % 2 === 1 && i === 0 && "md:col-span-2")}>
               <Link
                 href={localePath(locale, `/projects/${p.slug}`)}
                 className="group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-surface-1 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:border-line-strong hover:shadow-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60"
               >
-                <ProjectCover kind={p.cover} className="aspect-5/3 border-b border-line" />
+                <ProjectCover kind={p.cover} className={cn("aspect-5/3 border-b border-line", featured.length % 2 === 1 && i === 0 && "md:aspect-3/1")} />
                 <div className="flex flex-1 flex-col gap-4 p-6 sm:p-7">
                   <div className="flex items-center justify-between gap-3">
                     <span className="font-mono text-xs uppercase tracking-[0.16em] text-brand">{work.categories[p.category]}</span>
