@@ -1,7 +1,7 @@
 import type { Locale } from "@/i18n/config";
 
 export type ProjectCategory = "automation" | "performance" | "ci" | "ai";
-export type CoverKind = "browser" | "mobile" | "chart" | "terminal" | "pipeline" | "api";
+export type CoverKind = "browser" | "mobile" | "chart" | "terminal" | "generator" | "pipeline" | "api";
 
 export interface Project {
   slug: string;
